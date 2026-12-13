@@ -14,6 +14,9 @@
 
     /delete-property/ zephyr,console;
     /delete-property/ zephyr,shell-uart;
+    /delete-property/ zephyr,uart-mcumgr;
+    /delete-property/ zephyr,bt-mon-uart;
+    /delete-property/ zephyr,bt-c2h-uart;
   };
 
   reviung41_num_layout {
@@ -55,3 +58,6 @@
 &xiao_i2c { status = "disabled"; };
 &xiao_spi { status = "disabled"; };
 &xiao_serial { status = "disabled"; };
+
+// Zephyr 4.1 xiao_ble adds a debug USB serial port; Studio brings its own, so drop this one
+/delete-node/ &board_cdc_acm_uart;
